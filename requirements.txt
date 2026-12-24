@@ -1,0 +1,25 @@
+# BLS Spain Egypt Appointment Bot — pinned dependencies
+# Install:  pip install -r requirements.txt
+# Then:     python -m playwright install chromium
+
+playwright==1.48.0
+# 2.x required: 1.0.6 imports pkg_resources, which no longer ships with
+# Python 3.12+ — it fails at import and stealth silently never applies.
+playwright-stealth==2.0.3
+python-telegram-bot==21.6
+Flask==3.0.3
+PyYAML==6.0.2
+# Round-trip YAML: the dashboard writes config.yaml back after an edit, and
+# config.yaml carries ~70 lines of comments recording confirmed portal
+# behaviour. ruamel preserves them; PyYAML's dump would delete every one.
+ruamel.yaml==0.18.17
+loguru==0.7.2
+python-dateutil==2.9.0.post0
+# GPT-4o vision, used to read the CAPTCHA tile digits.
+# Range rather than a hard pin: the 1.x line is API-stable for what we use
+# (chat.completions with an image part) and this avoids install.bat failing on a
+# machine where one exact patch release is unavailable.
+openai>=1.40.0,<2.0.0
+# Upscales the CAPTCHA crop before it is sent to the vision model; the digits
+# are only ~40px tall and deliberately distorted.
+Pillow>=10.0.0,<12.0.0

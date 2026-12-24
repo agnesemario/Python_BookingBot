@@ -1,0 +1,199 @@
+{"sample": "20261009-050934_target829_attempt1.png", "target": "829", "tiles": ["829", "829", "642", "743", "124", "338", "854", "829", "524"], "positions": [1, 2, 8], "method": "per-tile"}
+{"sample": "20261009-051718_target455_attempt1.png", "target": "455", "tiles": ["826", "455", "455", "374", "670", "455", "230", "229", "866"], "positions": [2, 3, 6], "method": "per-tile"}
+{"sample": "20261009-052247_target693_attempt1.png", "target": "693", "tiles": ["396", "199", "693", "327", "693", "900", "971", "693", "693"], "positions": [3, 5, 8, 9], "method": "per-tile"}
+{"sample": "20261009-052623_target635_attempt1.png", "target": "635", "tiles": ["635", "397", "635", "635", "635", "827", "307", "403", "635"], "positions": [1, 3, 4, 5, 9], "method": "per-tile"}
+{"sample": "20261009-053016_target477_attempt1.png", "target": "477", "tiles": ["944", "477", "477", "355", "477", "604", "853", "122", "151"], "positions": [2, 3, 5], "method": "per-tile"}
+{"sample": "20261009-162219_target584_attempt1.png", "target": "584", "tiles": ["584", "653", "584", "217", "335", "619", "584", "584", "584"], "positions": [1, 3, 7, 8, 9], "method": "per-tile"}
+{"sample": "20261009-165025_target759_attempt1.png", "target": "759", "tiles": ["759", "761", "759", "464", "759", "974", "759", "759", "759"], "positions": [1, 3, 5, 7, 8, 9], "method": "per-tile"}
+{"sample": "20261009-170952_target412_attempt1.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171038_target412_attempt1.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171116_target412_attempt2.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171159_target412_attempt1.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171237_target412_attempt2.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171315_target412_attempt3.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-171351_target412_attempt4.png", "target": "412", "tiles": null, "positions": [3, 5, 8, 9], "method": "positions"}
+{"sample": "20261009-173534_target930_attempt1.png", "target": "930", "tiles": ["930", "310", "930", "930", "183", "537", "930", "930", "183"], "positions": [1, 3, 4, 7, 8], "method": "per-tile"}
+{"sample": "20261009-175142_target435_attempt1.png", "target": "435", "tiles": ["435", "435", "435", "355", "435", "435", "794", "392", "435"], "positions": [1, 2, 3, 5, 6, 9], "method": "per-tile"}
+{"sample": "20261009-175522_target799_attempt1.png", "target": "799", "tiles": ["799", "799", "799", "799", "799", "836", "799", "341", "386"], "positions": [1, 2, 3, 4, 5, 7], "method": "whole-grid"}
+{"sample": "20261009-181029_target231_attempt1.png", "target": "231", "tiles": ["231", "231", "654", "411", "512", "373", "231", "480", "231"], "positions": [1, 2, 7, 9], "method": "per-tile"}
+{"sample": "20261009-181121_target523_attempt1.png", "target": "523", "tiles": ["119", "523", "483", "523", "523", "606", "468", "670", "344"], "positions": [2, 4, 5], "method": "per-tile"}
+{"sample": "20261009-202044_target617_attempt1.png", "target": "617", "tiles": ["617", "617", "393", "106", "776", "238", "617", "631", "577"], "positions": [1, 2, 7], "method": "per-tile"}
+{"sample": "20261009-202138_target619_attempt1.png", "target": "619", "tiles": ["619", "619", "437", "453", "887", "619", "404", "619", "735"], "positions": [1, 2, 6, 8], "method": "per-tile"}
+{"sample": "20261012-045538_target272_attempt1.png", "target": "272", "tiles": ["118", "272", "128", "276", "272", "244", "731", "175", "272"], "positions": [2, 5, 9], "method": "per-tile"}
+{"sample": "20261012-045630_target321_attempt1.png", "target": "321", "tiles": ["318", "566", "321", "321", "888", "321", "321", "409", "932"], "positions": [3, 4, 6, 7], "method": "per-tile"}
+{"sample": "20261012-045804_target887_attempt1.png", "target": "887", "tiles": ["821", "887", "887", "887", "887", "887", "541", "587", "887"], "positions": [2, 3, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "20261012-215642_target943_attempt1.png", "target": "943", "tiles": ["943", "943", "269", "190", "943", "779", "943", "943", "943"], "positions": [1, 2, 5, 7, 8, 9], "method": "per-tile"}
+{"sample": "20261012-215739_target372_attempt1.png", "target": "372", "tiles": ["372", "372", "372", "372", "372", "923", "903", "372", "624"], "positions": [1, 2, 3, 4, 5, 8], "method": "per-tile"}
+{"sample": "20261012-215915_target332_attempt1.png", "target": "332", "tiles": ["332", "332", "800", "731", "473", "332", "332", "332", "332"], "positions": [1, 2, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "20261012-221851_target874_attempt1.png", "target": "874", "tiles": ["945", "874", "874", "874", "859", "874", "874", "798", "874"], "positions": [2, 3, 4, 6, 7, 9], "method": "per-tile"}
+{"sample": "20261013-041501_target596_attempt1.png", "target": "596", "tiles": ["731", "794", "596", "596", "986", "596", "596", "873", "254"], "positions": [3, 4, 6, 7], "method": "per-tile"}
+{"sample": "20261013-041553_target837_attempt1.png", "target": "837", "tiles": ["920", "821", "560", "495", "702", "837", "837", "837", "909"], "positions": [6, 7, 8], "method": "per-tile"}
+{"sample": "20261013-041711_target732_attempt1.png", "target": "732", "tiles": ["341", "898", "732", "732", "500", "836", "732", "829", "732"], "positions": [3, 4, 7, 9], "method": "per-tile"}
+{"sample": "20261013-044307_target490_attempt1.png", "target": "490", "tiles": ["743", "490", "490", "490", "125", "581", "973", "180", "648"], "positions": [2, 3, 4], "method": "per-tile"}
+{"sample": "20261013-044403_target779_attempt1.png", "target": "779", "tiles": ["779", "544", "873", "338", "779", "779", "779", "779", "267"], "positions": [1, 5, 6, 7, 8], "method": "per-tile"}
+{"sample": "20261013-050552_target754_attempt1.png", "target": "754", "tiles": ["754", "723", "754", "442", "799", "245", "754", "867", "668"], "positions": [1, 3, 7], "method": "per-tile"}
+{"sample": "20261013-050630_target597_attempt1.png", "target": "597", "tiles": ["302", "314", "597", "597", "424", "542", "327", "405", "597"], "positions": [3, 4, 9], "method": "per-tile"}
+{"sample": "20261013-154656_target996_attempt1.png", "target": "996", "tiles": ["990", "996", "387", "439", "996", "755", "434", "686", "996"], "positions": [2, 5, 9], "method": "per-tile"}
+{"sample": "20261013-154735_target798_attempt1.png", "target": "798", "tiles": ["798", "759", "798", "246", "798", "385", "730", "216", "798"], "positions": [1, 3, 5, 9], "method": "per-tile"}
+{"sample": "20261013-154833_target548_attempt1.png", "target": "548", "tiles": ["284", "882", "660", "548", "775", "143", "548", "239", "548"], "positions": [4, 7, 9], "method": "per-tile"}
+{"sample": "20261013-160013_target352_attempt1.png", "target": "352", "tiles": ["352", "343", "352", "107", "352", "352", "352", "875", "890"], "positions": [1, 3, 5, 6, 7], "method": "per-tile"}
+{"sample": "20261013-162732_target835_attempt1.png", "target": "835", "tiles": ["835", "835", "835", "111", "835", "835", "835", "915", "987"], "positions": [1, 2, 3, 5, 6, 7], "method": "per-tile"}
+{"sample": "20261013-162817_target576_attempt1.png", "target": "576", "tiles": ["576", "514", "800", "603", "909", "168", "576", "128", "576"], "positions": [1, 7, 9], "method": "per-tile"}
+{"sample": "20261013-173256_target276_attempt1.png", "target": "276", "tiles": ["276", "176", "276", "276", "276", "276", "276", "796", "252"], "positions": [1, 3, 4, 5, 6, 7], "method": "per-tile"}
+{"sample": "20261013-173339_target380_attempt1.png", "target": "380", "tiles": ["380", "380", "534", "380", "822", "380", "859", "380", "555"], "positions": [1, 2, 4, 6, 8], "method": "per-tile"}
+{"sample": "20261013-180832_target430_attempt1.png", "target": "430", "tiles": ["384", "326", "658", "747", "430", "430", "430", "205", "430"], "positions": [5, 6, 7, 9], "method": "per-tile"}
+{"sample": "20261013-183334_target900_attempt1.png", "target": "900", "tiles": ["900", "915", "164", "116", "726", "900", "900", "988", "900"], "positions": [1, 6, 7, 9], "method": "per-tile"}
+{"sample": "20261013-184820_target943_attempt1.png", "target": "943", "tiles": ["636", "943", "943", "565", "943", "943", "943", "465", "189"], "positions": [2, 3, 5, 6, 7], "method": "per-tile"}
+{"sample": "20261013-184901_target238_attempt1.png", "target": "238", "tiles": ["166", "238", "238", "238", "437", "964", "238", "732", "238"], "positions": [2, 3, 4, 7, 9], "method": "per-tile"}
+{"sample": "20261013-185050_target310_attempt1.png", "target": "310", "tiles": ["493", "310", "210", "310", "310", "942", "743", "310", "188"], "positions": [2, 4, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "280", "tiles": ["280", "280", "654", "280", "280", "102", "280", "280", "402"], "positions": [1, 2, 4, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "681", "tiles": ["776", "501", "681", "977", "681", "526", "563", "681", "283"], "positions": [3, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "400", "tiles": ["785", "200", "798", "400", "569", "400", "205", "829", "400"], "positions": [4, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "355", "tiles": ["433", "691", "355", "355", "351", "355", "301", "962", "637"], "positions": [3, 4, 6], "method": "per-tile"}
+{"sample": "", "target": "744", "tiles": ["422", "744", "422", "324", "556", "744", "744", "744", "355"], "positions": [2, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "972", "tiles": ["306", "915", "972", "972", "884", "707", "272", "972", "509"], "positions": [3, 4, 8], "method": "per-tile"}
+{"sample": "", "target": "178", "tiles": ["178", "822", "178", "565", "178", "355", "550", "325", "378"], "positions": [1, 3, 5], "method": "per-tile"}
+{"sample": "", "target": "653", "tiles": ["352", "653", "653", "381", "491", "653", "653", "653", "527"], "positions": [2, 3, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "826", "tiles": ["394", "826", "826", "826", "826", "826", "826", "793", "827"], "positions": [2, 3, 4, 5, 6, 7], "method": "per-tile"}
+{"sample": "", "target": "513", "tiles": ["399", "513", "406", "490", "719", "513", "600", "135", "513"], "positions": [2, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "378", "tiles": ["378", "378", "378", "379", "378", "425", "593", "378", "161"], "positions": [1, 2, 3, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "146", "tiles": ["880", "781", "146", "146", "621", "675", "146", "146", "146"], "positions": [3, 4, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "737", "tiles": ["898", "737", "737", "737", "855", "737", "104", "556", "606"], "positions": [2, 3, 4, 6], "method": "per-tile"}
+{"sample": "", "target": "688", "tiles": ["178", "508", "757", "608", "688", "688", "254", "122", "688"], "positions": [5, 6, 9], "method": "whole-grid"}
+{"sample": "", "target": "132", "tiles": ["7", "9", "132", "132", "335", "132", "931", "710", "132"], "positions": [3, 4, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "255", "tiles": ["647", "255", "255", "647", "819", "255", "255", "255", "255"], "positions": [2, 3, 6, 7, 8, 9], "method": "whole-grid"}
+{"sample": "", "target": "921", "tiles": ["120", "117", "290", "921", "131", "921", "921", "921", "921"], "positions": [4, 6, 7, 8, 9], "method": "whole-grid"}
+{"sample": "", "target": "227", "tiles": ["227", "227", "245", "283", "697", "227", "790", "737", "227"], "positions": [1, 2, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "128", "tiles": ["128", "447", "924", "128", "620", "129", "128", "626", "128"], "positions": [1, 4, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "698", "tiles": ["152", "698", "568", "698", "664", "698", "780", "698", "522"], "positions": [2, 4, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "958", "tiles": ["050", "7", "940", "950", "958", "157", "500", "203", "352"], "positions": [5], "method": "per-tile"}
+{"sample": "", "target": "221", "tiles": ["140", "221", "221", "221", "221", "153", "243", "439", "193"], "positions": [2, 3, 4, 5], "method": "per-tile"}
+{"sample": "", "target": "537", "tiles": ["7", "9", "7", "8", "150", "33", "404", "7", "527"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "928", "tiles": ["8", "7", "7", "111", "44", "8", "3", "090", "038"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "912", "tiles": ["985", "74", "912", "742", "912", "252", "912", "912", "825"], "positions": [3, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "337", "tiles": ["955", "337", "934", "337", "337", "337", "623", "726", "337"], "positions": [2, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "734", "tiles": ["734", "298", "734", "130", "734", "858", "734", "734", "486"], "positions": [1, 3, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "805", "tiles": ["805", "805", "585", "370", "805", "885", "805", "906", "805"], "positions": [1, 2, 5, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "283", "tiles": ["207", "283", "283", "283", "283", "283", "944", "530", "283"], "positions": [2, 3, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "759", "tiles": ["570", "759", "759", "759", "752", "759", "759", "659", "759"], "positions": [2, 3, 4, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "720", "tiles": ["818", "720", "720", "997", "803", "720", "500", "734", "764"], "positions": [2, 3, 6], "method": "per-tile"}
+{"sample": "", "target": "750", "tiles": ["750", "750", "750", "750", "795", "750", "823", "205", "182"], "positions": [1, 2, 3, 4, 6], "method": "per-tile"}
+{"sample": "", "target": "686", "tiles": ["974", "529", "109", "686", "338", "686", "354", "686", "686"], "positions": [4, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "907", "tiles": ["907", "907", "907", "122", "907", "248", "907", "907", "251"], "positions": [1, 2, 3, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "150", "tiles": ["150", "559", "259", "150", "150", "150", "150", "239", "473"], "positions": [1, 4, 5, 6, 7], "method": "per-tile"}
+{"sample": "", "target": "354", "tiles": ["693", "853", "146", "846", "533", "354", "354", "829", "354"], "positions": [6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "517", "tiles": ["103", "517", "517", "292", "642", "517", "517", "110", "517"], "positions": [2, 3, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "810", "tiles": ["195", "971", "490", "810", "514", "769", "810", "138", "810"], "positions": [4, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "419", "tiles": ["419", "640", "419", "458", "419", "419", "419", "507", "419"], "positions": [1, 3, 5, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "927", "tiles": ["688", "927", "651", "927", "116", "528", "927", "903", "534"], "positions": [2, 4, 7], "method": "per-tile"}
+{"sample": "", "target": "684", "tiles": ["684", "948", "922", "684", "684", "684", "207", "516", "684"], "positions": [1, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "438", "tiles": ["438", "438", "698", "438", "549", "438", "465", "746", "976"], "positions": [1, 2, 4, 6], "method": "per-tile"}
+{"sample": "", "target": "669", "tiles": ["777", "669", "812", "669", "669", "669", "167", "425", "669"], "positions": [2, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "334", "tiles": ["334", "795", "875", "758", "334", "334", "334", "334", "334"], "positions": [1, 5, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "293", "tiles": ["693", "434", "375", "658", "293", "892", "293", "241", "293"], "positions": [5, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "952", "tiles": ["952", "146", "952", "350", "146", "840", "800", "952", "952"], "positions": [1, 3, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "773", "tiles": ["587", "773", "761", "773", "273", "773", "773", "773", "160"], "positions": [2, 4, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "829", "tiles": ["829", "829", "829", "808", "322", "829", "829", "108", "499"], "positions": [1, 2, 3, 6, 7], "method": "per-tile"}
+{"sample": "", "target": "389", "tiles": ["919", "540", "389", "399", "437", "389", "389", "839", "389"], "positions": [3, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "705", "tiles": ["705", "705", "395", "374", "445", "705", "984", "726", "306"], "positions": [1, 2, 6], "method": "per-tile"}
+{"sample": "", "target": "949", "tiles": ["949", "505", "766", "962", "949", "949", "949", "350", "665"], "positions": [1, 5, 6, 7], "method": "per-tile"}
+{"sample": "", "target": "921", "tiles": ["921", "607", "454", "921", "698", "921", "664", "113", "921"], "positions": [1, 4, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "701", "tiles": ["701", "898", "701", "456", "701", "597", "570", "701", "194"], "positions": [1, 3, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "957", "tiles": ["957", "957", "758", "957", "957", "983", "317", "957", "957"], "positions": [1, 2, 4, 5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "618", "tiles": ["481", "618", "618", "618", "563", "646", "618", "618", "618"], "positions": [2, 3, 4, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "110", "tiles": ["176", "110", "684", "677", "110", "110", "754", "351", "110"], "positions": [2, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "349", "tiles": ["349", "349", "374", "349", "349", "801", "532", "349", "349"], "positions": [1, 2, 4, 5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "568", "tiles": ["436", "568", "568", "568", "556", "568", "568", "568", "324"], "positions": [2, 3, 4, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "451", "tiles": ["451", "451", "637", "451", "727", "834", "451", "375", "451"], "positions": [1, 2, 4, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "485", "tiles": ["337", "105", "593", "924", "778", "624", "485", "485", "485"], "positions": [7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "184", "tiles": ["819", "653", "143", "252", "184", "234", "184", "306", "184"], "positions": [5, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "722", "tiles": ["892", "722", "137", "722", "722", "722", "862", "722", "722"], "positions": [2, 4, 5, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "804", "tiles": ["667", "804", "804", "357", "539", "804", "804", "804", "602"], "positions": [2, 3, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "110", "tiles": ["110", "551", "110", "241", "902", "110", "424", "110", "110"], "positions": [1, 3, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "795", "tiles": ["795", "795", "795", "715", "795", "486", "795", "795", "608"], "positions": [1, 2, 3, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "813", "tiles": ["813", "951", "782", "813", "817", "813", "813", "813", "813"], "positions": [1, 4, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "307", "tiles": ["307", "307", "307", "859", "147", "307", "307", "283", "307"], "positions": [1, 2, 3, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "988", "tiles": ["355", "613", "575", "366", "655", "988", "615", "988", "988"], "positions": [6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "899", "tiles": ["899", "645", "899", "110", "899", "899", "668", "692", "460"], "positions": [1, 3, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "854", "tiles": ["854", "376", "575", "854", "262", "414", "229", "854", "854"], "positions": [1, 4, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "620", "tiles": ["371", "174", "401", "960", "620", "291", "275", "620", "620"], "positions": [5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "499", "tiles": ["499", "199", "499", "697", "499", "617", "176", "607", "856"], "positions": [1, 3, 5], "method": "per-tile"}
+{"sample": "", "target": "404", "tiles": ["880", "218", "599", "539", "404", "404", "101", "769", "404"], "positions": [5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "462", "tiles": ["462", "462", "118", "121", "297", "462", "858", "893", "520"], "positions": [1, 2, 6], "method": "per-tile"}
+{"sample": "", "target": "473", "tiles": ["928", "951", "473", "175", "473", "473", "473", "132", "473"], "positions": [3, 5, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "444", "tiles": ["995", "277", "273", "444", "586", "628", "879", "444", "444"], "positions": [4, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "148", "tiles": ["489", "185", "148", "150", "849", "762", "148", "148", "551"], "positions": [3, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "562", "tiles": ["937", "965", "562", "562", "735", "846", "562", "543", "562"], "positions": [3, 4, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "788", "tiles": ["788", "316", "788", "788", "734", "327", "726", "788", "788"], "positions": [1, 3, 4, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "162", "tiles": ["235", "504", "162", "162", "162", "255", "820", "118", "100"], "positions": [3, 4, 5], "method": "per-tile"}
+{"sample": "", "target": "902", "tiles": ["902", "878", "818", "902", "902", "902", "902", "902", "764"], "positions": [1, 4, 5, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "720", "tiles": ["720", "891", "720", "996", "301", "720", "291", "411", "962"], "positions": [1, 3, 6], "method": "per-tile"}
+{"sample": "", "target": "236", "tiles": ["236", "236", "764", "136", "236", "109", "404", "236", "354"], "positions": [1, 2, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "778", "tiles": ["778", "519", "661", "778", "778", "473", "778", "147", "778"], "positions": [1, 4, 5, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "291", "tiles": ["328", "291", "493", "291", "954", "827", "997", "291", "291"], "positions": [2, 4, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "393", "tiles": ["393", "486", "393", "393", "393", "740", "362", "393", "393"], "positions": [1, 3, 4, 5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "240", "tiles": ["240", "421", "240", "240", "240", "381", "277", "240", "910"], "positions": [1, 3, 4, 5, 8], "method": "per-tile"}
+{"sample": "", "target": "296", "tiles": ["252", "296", "296", "942", "296", "296", "363", "903", "898"], "positions": [2, 3, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "430", "tiles": ["430", "430", "430", "512", "202", "430", "341", "430", "114"], "positions": [1, 2, 3, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "256", "tiles": ["256", "383", "210", "256", "935", "256", "256", "256", "256"], "positions": [1, 4, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "371", "tiles": ["371", "911", "371", "509", "371", "371", "371", "288", "371"], "positions": [1, 3, 5, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "183", "tiles": ["589", "862", "183", "765", "693", "183", "861", "183", "677"], "positions": [3, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "667", "tiles": ["667", "667", "667", "359", "751", "468", "667", "667", "667"], "positions": [1, 2, 3, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "117", "tiles": ["865", "117", "117", "541", "117", "111", "117", "117", "632"], "positions": [2, 3, 5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "143", "tiles": ["143", "386", "143", "424", "143", "143", "143", "143", "394"], "positions": [1, 3, 5, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "895", "tiles": ["326", "895", "895", "924", "895", "895", "130", "227", "895"], "positions": [2, 3, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "918", "tiles": ["918", "952", "564", "835", "918", "918", "918", "150", "918"], "positions": [1, 5, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "662", "tiles": ["730", "662", "662", "662", "662", "662", "814", "662", "544"], "positions": [2, 3, 4, 5, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "135", "tiles": ["195", "135", "210", "770", "135", "257", "135", "645", "676"], "positions": [2, 5, 7], "method": "per-tile"}
+{"sample": "", "target": "625", "tiles": ["625", "608", "984", "100", "625", "284", "774", "277", "625"], "positions": [1, 5, 9], "method": "per-tile"}
+{"sample": "", "target": "822", "tiles": ["597", "822", "399", "288", "110", "822", "610", "974", "822"], "positions": [2, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "269", "tiles": ["269", "269", "194", "269", "269", "269", "266", "401", "269"], "positions": [1, 2, 4, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "458", "tiles": ["312", "751", "458", "458", "458", "458", "981", "778", "141"], "positions": [3, 4, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "427", "tiles": ["588", "427", "442", "687", "427", "427", "763", "947", "427"], "positions": [2, 5, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "655", "tiles": ["845", "340", "655", "655", "878", "655", "315", "655", "973"], "positions": [3, 4, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "967", "tiles": ["523", "967", "643", "967", "967", "967", "967", "645", "967"], "positions": [2, 4, 5, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "516", "tiles": ["745", "396", "516", "793", "516", "116", "516", "893", "516"], "positions": [3, 5, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "245", "tiles": ["245", "245", "245", "474", "619", "855", "245", "245", "245"], "positions": [1, 2, 3, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "414", "tiles": ["414", "414", "414", "132", "567", "414", "502", "414", "414"], "positions": [1, 2, 3, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "392", "tiles": ["392", "392", "392", "551", "911", "392", "392", "487", "392"], "positions": [1, 2, 3, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "338", "tiles": ["680", "338", "137", "215", "856", "338", "338", "338", "559"], "positions": [2, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "854", "tiles": ["854", "854", "854", "854", "854", "851", "290", "595", "854"], "positions": [1, 2, 3, 4, 5, 9], "method": "per-tile"}
+{"sample": "", "target": "161", "tiles": ["773", "161", "168", "303", "161", "161", "701", "909", "960"], "positions": [2, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "856", "tiles": ["797", "856", "856", "856", "118", "856", "856", "598", "856"], "positions": [2, 3, 4, 6, 7, 9], "method": "per-tile"}
+{"sample": "", "target": "146", "tiles": ["927", "422", "625", "544", "146", "250", "495", "146", "146"], "positions": [5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "604", "tiles": ["814", "604", "179", "748", "604", "604", "455", "604", "604"], "positions": [2, 5, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "286", "tiles": ["698", "286", "286", "286", "286", "972", "108", "381", "428"], "positions": [2, 3, 4, 5], "method": "per-tile"}
+{"sample": "", "target": "590", "tiles": ["544", "993", "590", "590", "265", "590", "533", "465", "670"], "positions": [3, 4, 6], "method": "per-tile"}
+{"sample": "", "target": "191", "tiles": ["265", "191", "422", "611", "191", "191", "173", "464", "564"], "positions": [2, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "369", "tiles": ["369", "369", "369", "286", "369", "369", "541", "369", "761"], "positions": [1, 2, 3, 5, 6, 8], "method": "per-tile"}
+{"sample": "", "target": "178", "tiles": ["178", "582", "178", "178", "253", "178", "178", "178", "550"], "positions": [1, 3, 4, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "428", "tiles": ["428", "811", "609", "748", "428", "707", "574", "428", "428"], "positions": [1, 5, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "143", "tiles": ["143", "641", "970", "143", "143", "143", "143", "149", "215"], "positions": [1, 4, 5, 6, 7], "method": "per-tile"}
+{"sample": "", "target": "781", "tiles": ["781", "781", "484", "733", "618", "781", "781", "781", "781"], "positions": [1, 2, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "388", "tiles": ["646", "854", "921", "881", "388", "388", "517", "388", "388"], "positions": [5, 6, 8, 9], "method": "whole-grid"}
+{"sample": "", "target": "368", "tiles": ["991", "368", "162", "755", "599", "368", "368", "368", "368"], "positions": [2, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "407", "tiles": ["680", "965", "510", "997", "407", "919", "407", "407", "712"], "positions": [5, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "716", "tiles": ["309", "716", "716", "716", "716", "716", "273", "321", "635"], "positions": [2, 3, 4, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "206", "tiles": ["901", "206", "206", "116", "206", "495", "904", "844", "206"], "positions": [2, 3, 5, 9], "method": "per-tile"}
+{"sample": "", "target": "233", "tiles": ["123", "626", "192", "233", "214", "742", "233", "233", "233"], "positions": [4, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "838", "tiles": ["838", "339", "145", "838", "508", "515", "544", "838", "838"], "positions": [1, 4, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "409", "tiles": ["922", "610", "409", "339", "409", "409", "771", "409", "409"], "positions": [3, 5, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "981", "tiles": ["7", "409", "7", "7", "8", "7", "7", "7", "7"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "108", "tiles": ["7", "409", "7", "8", "8", "7", "7", "8", "7"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "979", "tiles": ["7", "409", "7", "8", "7", "8", "8", "7", "7"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "832", "tiles": ["7", "409", "7", "7", "7", "8", "7", "7", "8"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "208", "tiles": ["7", "4", "7", "8", "8", "7", "7", "7", "8"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "358", "tiles": ["7", "409", "7", "8", "8", "8", "8", "8", "8"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "329", "tiles": ["7", "409", "7", "8", "8", "8", "8", "8", "8"], "positions": [], "method": "per-tile"}
+{"sample": "", "target": "856", "tiles": ["137", "761", "856", "423", "300", "856", "465", "856", "856"], "positions": [3, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "395", "tiles": ["493", "617", "395", "656", "395", "395", "445", "818", "682"], "positions": [3, 5, 6], "method": "per-tile"}
+{"sample": "", "target": "442", "tiles": ["442", "963", "442", "758", "790", "442", "994", "442", "442"], "positions": [1, 3, 6, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "753", "tiles": ["753", "130", "915", "734", "753", "753", "753", "753", "753"], "positions": [1, 5, 6, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "939", "tiles": ["939", "478", "939", "939", "910", "605", "939", "939", "939"], "positions": [1, 3, 4, 7, 8, 9], "method": "per-tile"}
+{"sample": "", "target": "918", "tiles": ["918", "918", "763", "918", "633", "918", "669", "901", "918"], "positions": [1, 2, 4, 6, 9], "method": "per-tile"}
+{"sample": "", "target": "845", "tiles": ["969", "693", "845", "845", "529", "845", "845", "845", "622"], "positions": [3, 4, 6, 7, 8], "method": "per-tile"}
+{"sample": "", "target": "354", "tiles": ["309", "370", "493", "354", "354", "258", "354", "413", "675"], "positions": [4, 5, 7], "method": "per-tile"}
+{"sample": "", "target": "661", "tiles": ["1", "513", "661", "1", "513", "661", "4", "513", "661"], "positions": [3, 6, 9], "method": "whole-grid"}
+{"sample": "", "target": "980", "tiles": ["200", "906", "900", "0", "406", "406", "99", "627", "627"], "positions": [], "method": "whole-grid"}
+{"sample": "", "target": "760", "tiles": ["150", "394", "430", "760", "430", "925", "70", "430", "925"], "positions": [4], "method": "whole-grid"}
+{"sample": "", "target": "920", "tiles": ["356", "8", "7", "920", "4", "9", "4", "7", "7"], "positions": [4], "method": "per-tile"}

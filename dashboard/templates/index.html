@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="{{ default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLS Spain Egypt — Appointment Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="live-dot"></span>
+      <div>
+        <h1 data-i18n="title">لوحة متابعة مواعيد BLS</h1>
+        <div class="sub" id="brand-sub">—</div>
+      </div>
+    </div>
+    <nav class="chips" role="tablist">
+      <button class="chip" id="tab-overview" role="tab" aria-pressed="true"
+              data-i18n="tabOverview">نظرة عامة</button>
+      <button class="chip" id="tab-settings" role="tab" aria-pressed="false"
+              data-i18n="tabSettings">الإعدادات</button>
+    </nav>
+    <div class="actions">
+      <button id="btn-start" class="btn btn-ok" data-i18n="start">تشغيل</button>
+      <button id="btn-resume" class="btn btn-ok hidden" data-i18n="resume">استئناف</button>
+      <button id="btn-pause" class="btn" data-i18n="pause">إيقاف مؤقت</button>
+      <button id="btn-stop" class="btn btn-danger" data-i18n="stop">إيقاف</button>
+      <button id="btn-theme" class="btn btn-icon" title="Theme">◐</button>
+      <button id="btn-lang" class="btn btn-icon">EN</button>
+      <a id="btn-logout" class="btn btn-icon" href="/logout" title="Sign out">⎋</a>
+    </div>
+  </header>
+
+  <main id="view-overview">
+    <!-- Hero ------------------------------------------------------------- -->
+    <section class="card">
+      <div class="hero">
+        <div class="hero-state">
+          <span class="hero-label" data-i18n="botState">حالة البوت</span>
+          <span class="hero-value" id="bot-state">—</span>
+          <span class="hero-detail" id="bot-detail">—</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span class="n" id="cycles">0</span><span class="k" data-i18n="cycles">الدورات</span></div>
+          <div class="kpi good"><span class="n" id="slots">0</span><span class="k" data-i18n="slots">مواعيد</span></div>
+          <div class="kpi good"><span class="n" id="bookings">0</span><span class="k" data-i18n="bookings">حجوزات</span></div>
+          <div class="kpi bad"><span class="n" id="errors">0</span><span class="k" data-i18n="errors">أخطاء</span></div>
+          <div class="kpi"><span class="n" id="uptime">—</span><span class="k" data-i18n="uptime">التشغيل</span></div>
+          <div class="kpi"><span class="n" id="interval">{{ poll_interval }}s</span><span class="k" data-i18n="interval">الفحص</span></div>
+        </div>
+      </div>
+      <p id="pause-banner" class="banner hidden"></p>
+      <p id="error-banner" class="banner err hidden"></p>
+      <!-- What a Start/Pause/Stop press actually did. Pressing Start with no
+           bot running used to look identical to pressing it with one. -->
+      <p id="control-banner" class="banner hidden"></p>
+      <!-- The dashboard runs until it is closed, so pulling an update changes
+           the code on disk but not the code serving this page. -->
+      <p id="stale-banner" class="banner err hidden"></p>
+    </section>
+
+    <!-- Locations -------------------------------------------------------- -->
+    <section class="card">
+      <h2 data-i18n="locations">حالة المتابعة لكل مدينة</h2>
+      <div id="locations" class="locations"></div>
+    </section>
+
+    <!-- Appointment ------------------------------------------------------ -->
+    <section class="card hidden" id="appointment-card">
+      <h2 data-i18n="appointment">تفاصيل الموعد المؤكد</h2>
+      <table class="kv" id="appointment-table"></table>
+    </section>
+
+    <!-- Applicant -------------------------------------------------------- -->
+    <section class="card">
+      <h2 data-i18n="applicant">بيانات مقدم الطلب</h2>
+      <table class="kv">
+        <tr><th data-i18n="fullName">الاسم الكامل</th><td id="ap-name">—</td></tr>
+        <tr><th data-i18n="passport">رقم جواز السفر</th><td id="ap-passport">—</td></tr>
+        <tr><th data-i18n="nationality">الجنسية</th><td id="ap-nat">—</td></tr>
+        <tr><th data-i18n="dob">تاريخ الميلاد</th><td id="ap-dob">—</td></tr>
+        <tr><th data-i18n="phone">الهاتف</th><td id="ap-phone">—</td></tr>
+        <tr><th data-i18n="email">البريد الإلكتروني</th><td id="ap-email">—</td></tr>
+        <tr><th data-i18n="visaType">نوع التأشيرة</th><td id="ap-visa">—</td></tr>
+      </table>
+    </section>
+
+    <!-- Live log --------------------------------------------------------- -->
+    <section class="card">
+      <h2 data-i18n="log">السجل المباشر</h2>
+      <div class="log-tools">
+        <input id="log-filter" class="input" type="search" data-i18n-ph="filterLog">
+        <div class="chips">
+          <button class="chip" data-level="all" aria-pressed="true" data-i18n="fAll">الكل</button>
+          <button class="chip" data-level="ok" aria-pressed="false" data-i18n="fOk">ناجح</button>
+          <button class="chip" data-level="warn" aria-pressed="false" data-i18n="fWarn">تحذير</button>
+          <button class="chip" data-level="error" aria-pressed="false" data-i18n="fErr">خطأ</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="log">
+          <thead>
+            <tr>
+              <th data-i18n="time">الوقت</th>
+              <th data-i18n="location">الموقع</th>
+              <th data-i18n="event">الحدث</th>
+              <th data-i18n="status">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings ----------------------------------------------------------- -->
+  <main id="view-settings" class="hidden">
+    <section class="card">
+      <h2 data-i18n="settings">إعدادات البوت</h2>
+      <p class="hero-detail" data-i18n="settingsHelp">
+        تُطبَّق التغييرات على البوت أثناء تشغيله وتُحفظ في config.yaml.
+      </p>
+      <div class="log-tools settings-bar">
+        <input id="settings-filter" class="input" type="search" data-i18n-ph="filterSettings">
+        <button id="btn-save" class="btn btn-ok" data-i18n="save">حفظ التغييرات</button>
+        <button id="btn-revert" class="btn" data-i18n="revert">تراجع</button>
+      </div>
+      <p id="settings-msg" class="banner hidden"></p>
+    </section>
+    <div id="settings-sections"></div>
+  </main>
+
+  <footer>
+    <span data-i18n="refreshed">آخر تحديث</span>:
+    <span id="refreshed" class="mono">—</span>
+    <span class="sep">·</span>
+    <span id="live-label" data-i18n="liveUpdates">تحديث مباشر</span>
+    <span class="refresh-bar"><i id="refresh-fill"></i></span>
+  </footer>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Strings. Every key exists in both languages; a missing one renders its key,
+   which makes an omission obvious rather than silently falling back to Arabic.
+   --------------------------------------------------------------------------- */
+const I18N = {
+  ar: {
+    title: "لوحة متابعة مواعيد BLS", stop: "إيقاف", resume: "استئناف",
+    start: "تشغيل", pause: "إيقاف مؤقت",
+    offline: "البوت غير متصل — شغّله عبر start.bat", online: "متصل",
+    fieldBroken: "تعذّر عرض هذا الإعداد — راجع السجل.",
+    stale: "لوحة التحكم تعمل بإصدار أقدم من الموجود على القرص — أغلق النافذة وشغّل dashboard.bat من جديد.",
+    tabOverview: "نظرة عامة", tabSettings: "الإعدادات",
+    botState: "حالة البوت", uptime: "التشغيل", interval: "الفحص",
+    cycles: "الدورات", slots: "مواعيد", bookings: "حجوزات", errors: "أخطاء",
+    locations: "حالة المتابعة لكل مدينة", appointment: "تفاصيل الموعد المؤكد",
+    applicant: "بيانات مقدم الطلب", fullName: "الاسم الكامل", passport: "رقم جواز السفر",
+    nationality: "الجنسية", dob: "تاريخ الميلاد", phone: "الهاتف", email: "البريد الإلكتروني",
+    visaType: "نوع التأشيرة", log: "السجل المباشر", time: "الوقت", location: "الموقع",
+    event: "الحدث", status: "الحالة", refreshed: "آخر تحديث", liveUpdates: "تحديث مباشر",
+    lastChecked: "آخر فحص", never: "لم يتم بعد", checks: "عدد الفحوصات",
+    st_running: "يعمل", st_idle: "متوقف", st_checking: "جاري الفحص", st_no_slots: "لا توجد مواعيد",
+    st_slot_found: "تم إيجاد موعد", st_booking: "جاري الحجز", st_booked: "تم الحجز",
+    st_paused: "متوقف مؤقتاً", st_error: "خطأ", st_stopping: "جاري الإيقاف",
+    pausedFor: "متوقف في انتظار إجراء يدوي", lastError: "آخر خطأ",
+    monitoring: "يراقب", noLocations: "لا توجد مواقع", noLog: "لا توجد أحداث بعد",
+    fAll: "الكل", fOk: "ناجح", fWarn: "تحذير", fErr: "خطأ",
+    filterLog: "بحث في السجل…", filterSettings: "بحث في الإعدادات…",
+    settings: "إعدادات البوت", save: "حفظ التغييرات", revert: "تراجع",
+    settingsHelp: "تُطبَّق التغييرات على البوت أثناء تشغيله وتُحفظ في config.yaml.",
+    saved: "تم الحفظ والتطبيق", saveFailed: "فشل الحفظ", noChanges: "لا توجد تغييرات",
+    restartNeeded: "يتطلب إعادة تشغيل", secretHint: "اتركه كما هو للإبقاء على القيمة الحالية",
+    listHint: "قيمة واحدة في كل سطر", dirty: "تغييرات غير محفوظة",
+    confirmStop: "إيقاف البوت؟"
+  },
+  en: {
+    title: "BLS Appointment Bot", stop: "Stop", resume: "Resume",
+    start: "Start", pause: "Pause",
+    offline: "Bot offline — start it with start.bat", online: "online",
+    fieldBroken: "This setting could not be displayed — see the log.",
+    stale: "This dashboard is running older code than is on disk — close it and run dashboard.bat again.",
+    tabOverview: "Overview", tabSettings: "Settings",
+    botState: "Bot state", uptime: "Uptime", interval: "Interval",
+    cycles: "Cycles", slots: "Slots", bookings: "Bookings", errors: "Errors",
+    locations: "Monitoring status per location", appointment: "Confirmed appointment",
+    applicant: "Applicant data", fullName: "Full name", passport: "Passport number",
+    nationality: "Nationality", dob: "Date of birth", phone: "Phone", email: "Email",
+    visaType: "Visa type", log: "Live log", time: "Time", location: "Location",
+    event: "Event", status: "Status", refreshed: "Last refreshed", liveUpdates: "Live",
+    lastChecked: "Last checked", never: "never", checks: "Checks",
+    st_running: "Running", st_idle: "Idle", st_checking: "Checking", st_no_slots: "No slots",
+    st_slot_found: "Slot found", st_booking: "Booking", st_booked: "Booked",
+    st_paused: "Paused", st_error: "Error", st_stopping: "Stopping",
+    pausedFor: "Paused — waiting for a manual step", lastError: "Last error",
+    monitoring: "Monitoring", noLocations: "No locations configured",
+    noLog: "No events yet", fAll: "All", fOk: "OK", fWarn: "Warn", fErr: "Error",
+    filterLog: "Search the log…", filterSettings: "Search settings…",
+    settings: "Bot settings", save: "Save changes", revert: "Revert",
+    settingsHelp: "Changes apply to the running bot and are written to config.yaml.",
+    saved: "Saved and applied", saveFailed: "Save failed", noChanges: "No changes to save",
+    restartNeeded: "needs a restart", secretHint: "leave as-is to keep the current value",
+    listHint: "one value per line", dirty: "unsaved changes",
+    confirmStop: "Stop the bot?"
+  }
+};
+
+const REFRESH_MS = 2000;        // real-time: the bot moves in seconds, not minutes
+let lang  = document.documentElement.dataset.lang === "en" ? "en" : "ar";
+let theme = localStorage.getItem("bls-theme") || "auto";
+
+const t  = (k) => (I18N[lang] && I18N[lang][k]) || k;
+const $  = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
+  (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* --- theme ---------------------------------------------------------------- */
+function applyTheme() {
+  const root = document.documentElement;
+  if (theme === "auto") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", theme);
+  $("btn-theme").textContent = theme === "dark" ? "☾" : theme === "light" ? "☀" : "◐";
+  localStorage.setItem("bls-theme", theme);
+}
+
+/* --- language ------------------------------------------------------------- */
+function applyLanguage() {
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = lang === "ar" ? "rtl" : "ltr";
+  $("btn-lang").textContent = lang === "ar" ? "EN" : "ع";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  localStorage.setItem("bls-lang", lang);
+  render();
+  renderSettings();
+}
+
+const locale = () => (lang === "ar" ? "ar-EG" : "en-GB");
+
+function fmtTime(iso) {
+  if (!iso) return t("never");
+  const d = new Date(iso);
+  return isNaN(d) ? iso : d.toLocaleString(locale());
+}
+
+function fmtAgo(iso) {
+  if (!iso) return t("never");
+  const secs = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (isNaN(secs)) return iso;
+  if (secs < 60) return `${Math.round(secs)}s`;
+  if (secs < 3600) return `${Math.floor(secs / 60)}m`;
+  return `${Math.floor(secs / 3600)}h ${Math.floor((secs % 3600) / 60)}m`;
+}
+
+function fmtUptime(seconds) {
+  const s = Number(seconds) || 0;
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+/* --- overview ------------------------------------------------------------- */
+let snapshot = null, logEntries = [], logLevel = "all", logQuery = "";
+
+function render() {
+  if (!snapshot) return;
+
+  let key = "st_idle", tone = "";
+  if (snapshot.stopping)      { key = "st_stopping"; }
+  else if (snapshot.paused)   { key = "st_paused";  tone = "paused"; }
+  else if (snapshot.running)  { key = "st_running"; tone = "running"; }
+  if (snapshot.last_error && !snapshot.running) tone = "error";
+
+  const stateEl = $("bot-state");
+  stateEl.textContent = t(key);
+  stateEl.className = "hero-value " + tone;
+  $("live-dot").className = "dot " +
+    (snapshot.paused ? "warn" : snapshot.running ? "on" : "off");
+
+  const names = Object.keys(snapshot.locations || {})
+    .map(n => n.charAt(0).toUpperCase() + n.slice(1));
+  $("bot-detail").textContent = names.length
+    ? `${t("monitoring")}: ${names.join(" · ")}`
+    : t("noLocations");
+  $("brand-sub").textContent = `${t("st_" + (snapshot.running ? "running" : "idle"))} · ${fmtUptime(snapshot.uptime_seconds)}`;
+
+  $("uptime").textContent   = fmtUptime(snapshot.uptime_seconds);
+  $("interval").textContent = snapshot.poll_interval + "s";
+  const c = snapshot.counters || {};
+  $("cycles").textContent   = c.cycles || 0;
+  $("slots").textContent    = c.slots_found || 0;
+  $("bookings").textContent = c.bookings || 0;
+  $("errors").textContent   = c.errors || 0;
+
+  // The bot is a separate process. When it is not running, Pause/Stop/Resume
+  // have nothing to act on, so only Start is offered -- and it says plainly
+  // that Start cannot revive a process that has exited.
+  const online = snapshot.bot_online !== false;
+  // Two different kinds of "not running": a manual pause waiting for a human
+  // step (snapshot.paused), and a dashboard/Telegram pause, which simply
+  // clears running. Both mean the same thing for the buttons.
+  const halted = online && !snapshot.running && !snapshot.stopping;
+  const paused = !!snapshot.paused || halted;
+  $("btn-resume").classList.toggle("hidden", !(online && paused));
+  $("btn-start").classList.toggle("hidden", online && paused);
+  $("btn-start").disabled = online && snapshot.running;
+  $("btn-pause").disabled = !online || paused;
+  $("btn-stop").disabled  = !online;
+  if (halted && !snapshot.paused) stateEl.textContent = t("st_paused");
+  if (!online) {
+    stateEl.textContent = t("st_idle");
+    stateEl.className = "hero-value";
+    $("live-dot").className = "dot off";
+    $("bot-detail").textContent = t("offline");
+  }
+
+  const stale = $("stale-banner");
+  if (snapshot.dashboard_stale) {
+    stale.textContent = t("stale");
+    stale.classList.remove("hidden");
+  } else stale.classList.add("hidden");
+
+  const pause = $("pause-banner");
+  if (snapshot.paused) {
+    pause.textContent = `${t("pausedFor")}: ${snapshot.pause_reason || ""}`;
+    pause.classList.remove("hidden");
+  } else pause.classList.add("hidden");
+
+  const err = $("error-banner");
+  if (snapshot.last_error) {
+    err.textContent = `${t("lastError")}: ${snapshot.last_error}`;
+    err.classList.remove("hidden");
+  } else err.classList.add("hidden");
+
+  // Locations
+  const wrap = $("locations");
+  const entries = Object.entries(snapshot.locations || {});
+  wrap.innerHTML = entries.length ? entries.map(([name, info]) => `
+    <div class="loc ${esc(info.status)}">
+      <div class="loc-head">
+        <span class="loc-name">${esc(name.charAt(0).toUpperCase() + name.slice(1))}</span>
+        <span class="pill ${esc(info.status)}">${esc(t("st_" + info.status))}</span>
+      </div>
+      <div class="loc-row"><span>${esc(t("lastChecked"))}</span><span>${esc(fmtAgo(info.last_checked))}</span></div>
+      <div class="loc-row"><span>${esc(t("checks"))}</span><span>${esc(info.checks)}</span></div>
+      <div class="loc-detail">${esc(info.detail || "")}</div>
+    </div>`).join("") : `<div class="empty">${esc(t("noLocations"))}</div>`;
+
+  // Applicant
+  const a = snapshot.applicant || {};
+  const set = (id, v) => $(id).textContent = v || "—";
+  set("ap-name", a.full_name); set("ap-passport", a.passport_number);
+  set("ap-nat", a.nationality); set("ap-dob", a.dob);
+  set("ap-phone", a.phone); set("ap-email", a.email);
+  set("ap-visa", Array.isArray(snapshot.visa_type)
+    ? snapshot.visa_type.join(", ") : snapshot.visa_type);
+
+  // Appointment
+  const apCard = $("appointment-card"), apTable = $("appointment-table");
+  if (snapshot.appointment) {
+    apTable.innerHTML = Object.entries(snapshot.appointment)
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+    apCard.classList.remove("hidden");
+  } else apCard.classList.add("hidden");
+
+  renderLog();
+  $("refreshed").textContent = new Date().toLocaleTimeString(locale());
+}
+
+function renderLog() {
+  const q = logQuery.trim().toLowerCase();
+  const rows = logEntries.filter(e => {
+    if (logLevel !== "all" && String(e.status) !== logLevel) return false;
+    if (!q) return true;
+    return `${e.location} ${e.event} ${e.status}`.toLowerCase().includes(q);
+  });
+  $("log-body").innerHTML = rows.length ? rows.map(e => `
+    <tr class="${e.status === "error" ? "row-error" : e.status === "ok" ? "row-ok" : ""}">
+      <td class="mono">${esc(fmtTime(e.timestamp))}</td>
+      <td>${esc(e.location)}</td>
+      <td class="evt">${esc(e.event)}</td>
+      <td><span class="pill ${esc(e.status)}">${esc(e.status)}</span></td>
+    </tr>`).join("")
+    : `<tr><td colspan="4" class="empty">${esc(t("noLog"))}</td></tr>`;
+}
+
+/* --- settings ------------------------------------------------------------- */
+let settings = null;          // as served
+let edits = {};               // path -> new value, only what actually changed
+let settingsQuery = "";
+
+function fieldId(path) { return "cfg__" + path.replace(/[^\w]/g, "_"); }
+
+async function loadSettings() {
+  try {
+    settings = await (await fetch("/api/config")).json();
+    edits = {};
+    renderSettings();
+  } catch (e) { console.error("settings load failed", e); }
+}
+
+function renderSettings() {
+  if (!settings) return;
+  const q = settingsQuery.trim().toLowerCase();
+  const host = $("settings-sections");
+
+  // One field that will not render must never take the page with it. Before
+  // this, a single bad value threw out of the whole map and left Settings
+  // blank -- and because filtering it out made the rest render, the page
+  // looked like it only worked when you searched.
+  const safeField = (f) => {
+    try {
+      return renderField(f);
+    } catch (e) {
+      console.error("settings: could not render", f && f.path, e);
+      return `<div class="field"><label>${esc((f && f.path) || "?")}</label>
+                <div class="empty">${esc(t("fieldBroken"))}</div></div>`;
+    }
+  };
+
+  host.innerHTML = settings.sections.map(section => {
+    const fields = section.fields.filter(f => !q || f.path.toLowerCase().includes(q));
+    if (!fields.length) return "";
+    return `
+      <section class="card">
+        <h2>${esc(section.name)}</h2>
+        <div class="fields">${fields.map(safeField).join("")}</div>
+      </section>`;
+  }).join("") || `<section class="card"><div class="empty">—</div></section>`;
+
+  host.querySelectorAll("[data-path]").forEach(el => {
+    el.addEventListener("input", onFieldInput);
+    el.addEventListener("change", onFieldInput);
+  });
+  markDirty();
+}
+
+function renderField(f) {
+  const id = fieldId(f.path);
+  const label = f.path.split(".").slice(1).join(".") || f.path;
+  const note = f.restart ? `<span class="pill warn">${esc(t("restartNeeded"))}</span>`
+             : f.secret ? `<span class="pill">${esc(t("secretHint"))}</span>`
+             : f.kind === "list" ? `<span class="pill">${esc(t("listHint"))}</span>` : "";
+
+  let control;
+  if (f.kind === "bool") {
+    control = `<label class="switch">
+                 <input type="checkbox" id="${id}" data-path="${esc(f.path)}"
+                        data-kind="bool" ${f.value ? "checked" : ""}>
+                 <span class="track"></span>
+                 <span class="on-label">${f.value ? "on" : "off"}</span>
+               </label>`;
+  } else if (f.kind === "list") {
+    // Never assume the value is an array just because the kind says list. It
+    // was not once -- a masked secret arrived as a string under kind "list",
+    // join() threw, and the whole Settings page rendered empty.
+    const lines = Array.isArray(f.value) ? f.value
+                : (f.value === null || f.value === undefined) ? []
+                : String(f.value).split("\n");
+    control = `<textarea class="input" id="${id}" data-path="${esc(f.path)}" data-kind="list"
+                 rows="${Math.min(8, Math.max(2, lines.length))}"
+                 >${esc(lines.join("\n"))}</textarea>`;
+  } else if (f.kind === "number") {
+    control = `<input class="input" type="number" step="any" id="${id}"
+                 data-path="${esc(f.path)}" data-kind="number" value="${esc(f.value)}">`;
+  } else {
+    control = `<input class="input" type="${f.secret ? "password" : "text"}" id="${id}"
+                 data-path="${esc(f.path)}" data-kind="text" value="${esc(f.value)}">`;
+  }
+
+  return `
+    <div class="field">
+      <label for="${id}">${esc(label)}</label>
+      ${control}
+      ${note}
+    </div>`;
+}
+
+function currentValue(el) {
+  if (el.dataset.kind === "bool") return el.checked;
+  if (el.dataset.kind === "list") {
+    return el.value.split("\n").map(s => s.trim()).filter(Boolean);
+  }
+  return el.value;
+}
+
+function originalOf(path) {
+  for (const s of settings.sections) {
+    for (const f of s.fields) if (f.path === path) return f;
+  }
+  return null;
+}
+
+function onFieldInput(ev) {
+  const el = ev.target;
+  if (el.dataset.kind === "bool") {
+    const cap = el.parentElement.querySelector(".on-label");
+    if (cap) cap.textContent = el.checked ? "on" : "off";
+  }
+  const path = el.dataset.path;
+  const original = originalOf(path);
+  const now = currentValue(el);
+  const same = JSON.stringify(now) === JSON.stringify(original ? original.value : null);
+  if (same) delete edits[path]; else edits[path] = now;
+  markDirty();
+}
+
+function markDirty() {
+  const n = Object.keys(edits).length;
+  const btn = $("btn-save");
+  btn.textContent = n ? `${t("save")} (${n})` : t("save");
+  btn.classList.toggle("btn-ok", n > 0);
+}
+
+async function saveSettings() {
+  const msg = $("settings-msg");
+  if (!Object.keys(edits).length) {
+    msg.className = "banner";
+    msg.textContent = t("noChanges");
+    msg.classList.remove("hidden");
+    return;
+  }
+  try {
+    const res = await fetch("/api/config", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({changes: edits})
+    });
+    const data = await res.json();
+    if (data.ok) {
+      msg.className = "banner";
+      const bits = [t("saved"), data.applied.join(", ")];
+      if (!data.saved_to_disk) bits.push("(config.yaml: " + (data.error || "not written") + ")");
+      if (!data.applied_live) bits.push("(not applied live)");
+      msg.textContent = bits.join(" — ");
+      await loadSettings();
+      refresh();
+    } else {
+      msg.className = "banner err";
+      msg.textContent = `${t("saveFailed")}: ${data.error || ""} ${(data.rejected || []).join(", ")}`;
+    }
+    msg.classList.remove("hidden");
+  } catch (e) {
+    msg.className = "banner err";
+    msg.textContent = `${t("saveFailed")}: ${e}`;
+    msg.classList.remove("hidden");
+  }
+}
+
+/* --- polling -------------------------------------------------------------- */
+let tickStart = Date.now();
+
+async function refresh() {
+  try {
+    const [s, l] = await Promise.all([
+      fetch("/api/status"), fetch("/api/log?limit=200")
+    ]);
+    if (s.status === 401 || l.status === 401) { location.href = "/login"; return; }
+    snapshot = await s.json();
+    logEntries = (await l.json()).entries || [];
+    render();
+  } catch (e) {
+    console.error("refresh failed", e);
+    $("live-dot").className = "dot err";
+  }
+  tickStart = Date.now();
+}
+
+function animateBar() {
+  const pct = Math.min(1, (Date.now() - tickStart) / REFRESH_MS);
+  $("refresh-fill").style.transform = `scaleX(${1 - pct})`;
+  requestAnimationFrame(animateBar);
+}
+
+async function control(action) {
+  const banner = $("control-banner");
+  try {
+    const res = await fetch("/api/control", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({action})
+    });
+    const data = await res.json().catch(() => ({}));
+    // Say what happened. Start with no bot running launches one, which takes
+    // a few seconds to report in -- without this the panel just sat at
+    // "offline" and the press looked ignored.
+    const text = data.note || data.error || "";
+    if (text) {
+      banner.textContent = text;
+      banner.className = data.ok === false || /could not|exited/.test(text)
+        ? "banner err" : "banner";
+      banner.classList.remove("hidden");
+    } else banner.classList.add("hidden");
+    refresh();
+    // The bot publishes its first state within ~15s of launching; keep
+    // looking so the panel flips to online on its own.
+    if (action === "start") {
+      let tries = 0;
+      const poll = setInterval(() => {
+        refresh();
+        if (++tries >= 10) clearInterval(poll);
+      }, 2000);
+    }
+  } catch (e) {
+    console.error("control failed", e);
+    banner.textContent = String(e);
+    banner.className = "banner err";
+    banner.classList.remove("hidden");
+  }
+}
+
+/* --- wiring --------------------------------------------------------------- */
+function showTab(which) {
+  const overview = which === "overview";
+  $("view-overview").classList.toggle("hidden", !overview);
+  $("view-settings").classList.toggle("hidden", overview);
+  $("tab-overview").setAttribute("aria-pressed", String(overview));
+  $("tab-settings").setAttribute("aria-pressed", String(!overview));
+  if (!overview && !settings) loadSettings();
+}
+
+$("tab-overview").onclick = () => showTab("overview");
+$("tab-settings").onclick = () => showTab("settings");
+
+// Full control: start, pause, resume, stop. Resume and Start are the same
+// request to the bot (it clears a pause); only the label differs, so the
+// button shown matches what the bot is actually doing.
+$("btn-start").onclick  = () => control("start");
+$("btn-resume").onclick = () => control("start");
+$("btn-pause").onclick  = () => control("pause");
+$("btn-stop").onclick   = () => { if (confirm(t("confirmStop"))) control("stop"); };
+
+$("btn-lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLanguage(); };
+$("btn-theme").onclick = () => {
+  theme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto";
+  applyTheme();
+};
+
+$("log-filter").oninput = (e) => { logQuery = e.target.value; renderLog(); };
+document.querySelectorAll("[data-level]").forEach(btn => {
+  btn.onclick = () => {
+    logLevel = btn.dataset.level;
+    document.querySelectorAll("[data-level]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b === btn)));
+    renderLog();
+  };
+});
+
+$("settings-filter").oninput = (e) => { settingsQuery = e.target.value; renderSettings(); };
+$("btn-save").onclick   = saveSettings;
+$("btn-revert").onclick = () => { loadSettings(); $("settings-msg").classList.add("hidden"); };
+
+const savedLang = localStorage.getItem("bls-lang");
+if (savedLang === "ar" || savedLang === "en") lang = savedLang;
+
+applyTheme();
+applyLanguage();
+refresh();
+setInterval(refresh, REFRESH_MS);
+requestAnimationFrame(animateBar);
+</script>
+</body>
+</html>
